@@ -1,8 +1,8 @@
 # fotos3d ê¢â¬â fotos comuns de um cêÂ´modo ê¢â â sala em 360êÂ°
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -51,13 +51,13 @@ python3 -m engine.pipeline --assunto "sala moderna, sofêÂ¡ cinza em L, jane
 uvicorn web.app:app --port 8360   # abre http://127.0.0.1:8360
 ```
 
-SaêÂ­da em `~/projetos/output/fotos3d/<nome>/`: `<nome>-360.png`, `analise.json`, `prompt.txt`, `relatorio.json`, `fotos/`.
+SaêÂ­da em `~/projetos/output/arckhe-fotos3d/<nome>/`: `<nome>-360.png`, `analise.json`, `prompt.txt`, `relatorio.json`, `fotos/`.
 
 Viewer avulso: abra `viewer/index.html` no navegador e arraste o PNG.
 
 ## Skill (Claude Code)
 
-`skill/property-360/SKILL.md` ê¢â¬â instale com `ln -s ~/projetos/fotos3d/skill/property-360 ~/.claude/skills/property-360`. Depois: *"usa a skill property-360 nas fotos da pasta X"*.
+`skill/property-360/SKILL.md` ê¢â¬â instale com `ln -s ~/projetos/arckhe-fotos3d/skill/property-360 ~/.claude/skills/property-360`. Depois: *"usa a skill property-360 nas fotos da pasta X"*.
 
 ## Chaves
 
@@ -80,6 +80,6 @@ MIT.
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

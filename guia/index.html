@@ -95,7 +95,8 @@
   th{color:var(--mut);font-weight:600;font-family:Sora;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
   .tbl{overflow-x:auto}
 </style>
-<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/></head>
+<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
 <body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <nav><div class="wrap">
 <a class="brand" href="#top"><span class="emoji">🏠</span> fotos3d</a>
@@ -178,7 +179,7 @@ OPENROUTER_API_KEY=...  <span class="c"># opcional</span></pre></div>
 <section id="guia"><div class="wrap">
 <span class="chip">Guia de uso · passo a passo</span>
 <h2>Três jeitos de usar: linha de comando, interface web ou skill</h2>
-<p class="sub">Todos usam o mesmo motor. A saída vai para <code>~/projetos/output/fotos3d/&lt;nome&gt;/</code> com o PNG, a análise, o prompt e o relatório.</p>
+<p class="sub">Todos usam o mesmo motor. A saída vai para <code>~/projetos/output/arckhe-fotos3d/&lt;nome&gt;/</code> com o PNG, a análise, o prompt e o relatório.</p>
 <div class="step"><div class="b">1</div><div>
 <h3>Gerar a 360° a partir de uma pasta de fotos</h3>
 <p>Aponte a pasta e dê um nome. O modelo padrêo é o Flux 2 Klein (10 créditos Magnific por imagem).</p>
@@ -207,12 +208,12 @@ OPENROUTER_API_KEY=...  <span class="c"># opcional</span></pre></div>
 <pre><span class="c"># viewer avulso: abra no navegador e arraste o PNG</span>
 viewer/index.html
 <span class="c"># relatório com ratio, resoluçêo e score de costura</span>
-~/projetos/output/fotos3d/sala-302/relatorio.json</pre>
+~/projetos/output/arckhe-fotos3d/sala-302/relatorio.json</pre>
 </div></div>
 <div class="step"><div class="b">6</div><div>
 <h3>Usar como skill no Claude Code</h3>
 <p>Instale uma vez e depois peça em linguagem natural: "usa a skill property-360 nas fotos da pasta X".</p>
-<pre><span class="k">ln</span> -s ~/projetos/fotos3d/skill/property-360 ~/.claude/skills/property-360</pre>
+<pre><span class="k">ln</span> -s ~/projetos/arckhe-fotos3d/skill/property-360 ~/.claude/skills/property-360</pre>
 </div></div>
 <div class="tbl">
 <table>

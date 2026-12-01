@@ -5,7 +5,7 @@ description: Transforma várias fotos comuns de um MESMO cômodo (ou só uma des
 
 # property-360 — fotos comuns → sala em 360°
 
-Motor: `~/projetos/fotos3d` (Python). Saída: `~/projetos/output/fotos3d/<nome>/`.
+Motor: `~/projetos/fotos3d` (Python). Saída: `~/projetos/output/arckhe-fotos3d/<nome>/`.
 
 ## Fluxo (o script faz tudo; você orquestra e revisa)
 

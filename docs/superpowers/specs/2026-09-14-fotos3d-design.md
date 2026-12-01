@@ -17,7 +17,7 @@ Receber 4–6 fotos normais de um mesmo cômodo e produzir UMA panorâmica equir
    - `prompt.py` — JSON da sala → prompt de geraçêo conservador (preservar, nêo redesenhar, sem pessoas/texto, 2:1, bordas contínuas).
    - `generate.py` — chama o modelo com as fotos como referência; polling; download.
    - `checks.py` — proporçêo 2:1 exata (corrige por resize), resoluçêo mínima (upscale se preciso), score de costura (borda esquerda × direita), relatório JSON.
-   - `pipeline.py` — CLI: `python -m engine.pipeline <pasta_fotos> --nome sala --modelo X` → salva em `~/projetos/output/fotos3d/<nome>-360.png` + `<nome>-relatorio.json`.
+   - `pipeline.py` — CLI: `python -m engine.pipeline <pasta_fotos> --nome sala --modelo X` → salva em `~/projetos/output/arckhe-fotos3d/<nome>-360.png` + `<nome>-relatorio.json`.
 2. **`web/`** — FastAPI + página única: upload/pasta, nome, modelo (com custo), Gerar, progresso por etapa, resultado em viewer 360 embutido (Pannellum via cdnjs), baixar, regenerar, galeria de saídas.
 3. **`viewer/index.html`** — viewer 360 standalone (arrasta o PNG ou `?src=`).
 4. **`skill/property-360/SKILL.md`** — skill Claude Code que descreve o fluxo e chama o pipeline; instalada em `~/.claude/skills/property-360`.
@@ -45,8 +45,8 @@ Tour multi-cômodo com hotspots; ediçêo manual de costura; modelo 3D real.
 
 ## Convenções
 
-Saída em `~/projetos/output/fotos3d/`. Keys carregadas em runtime de `~/projetos/wifi/.env`. Repo `linnoff88-dev/fotos3d`, autor `linnoff88-dev`. Versêo inicial `v1.0.0`.
+Saída em `~/projetos/output/arckhe-fotos3d/`. Keys carregadas em runtime de `~/projetos/wifi/.env`. Repo `linnoff88-dev/fotos3d`, autor `linnoff88-dev`. Versêo inicial `v1.0.0`.
 
 ## Modo 2: por assunto (adicionado 2026-09-14)
 
-Entrada alternativa: só um texto ("sala moderna, sofá cinza, janela ampla, piso de madeira"). Fluxo: texto → 1 foto-base ampla do cômodo (text-to-image) → 4–5 vistas adicionais do MESMO cômodo usando a foto-base como referência (virada pra janela, pra entrada, parede oposta, detalhe) → segue o pipeline normal (analyze → generate 360 → checks). As fotos geradas ficam em `~/projetos/output/fotos3d/<nome>/fotos/` e podem ser trocadas/editadas antes da 360. Na interface: aba "Por fotos" e aba "Por assunto".
+Entrada alternativa: só um texto ("sala moderna, sofá cinza, janela ampla, piso de madeira"). Fluxo: texto → 1 foto-base ampla do cômodo (text-to-image) → 4–5 vistas adicionais do MESMO cômodo usando a foto-base como referência (virada pra janela, pra entrada, parede oposta, detalhe) → segue o pipeline normal (analyze → generate 360 → checks). As fotos geradas ficam em `~/projetos/output/arckhe-fotos3d/<nome>/fotos/` e podem ser trocadas/editadas antes da 360. Na interface: aba "Por fotos" e aba "Por assunto".

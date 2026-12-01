@@ -45,13 +45,13 @@ python3 -m engine.pipeline --assunto "modern living room, gray L-shaped sofa, la
 uvicorn web.app:app --port 8360   # opens http://127.0.0.1:8360
 ```
 
-Output in `~/projetos/output/fotos3d/<nome>/`: `<nome>-360.png`, `analise.json`, `prompt.txt`, `relatorio.json`, `fotos/`.
+Output in `~/projetos/output/arckhe-fotos3d/<nome>/`: `<nome>-360.png`, `analise.json`, `prompt.txt`, `relatorio.json`, `fotos/`.
 
 Standalone viewer: open `viewer/index.html` in a browser and drag the PNG.
 
 ## Skill (Claude Code)
 
-`skill/property-360/SKILL.md` — install with `ln -s ~/projetos/fotos3d/skill/property-360 ~/.claude/skills/property-360`. Then: *"use the property-360 skill on the photos in folder X"*.
+`skill/property-360/SKILL.md` — install with `ln -s ~/projetos/arckhe-fotos3d/skill/property-360 ~/.claude/skills/property-360`. Then: *"use the property-360 skill on the photos in folder X"*.
 
 ## Keys
 
