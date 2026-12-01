@@ -1,4 +1,4 @@
-[![arckhe-fotos3d — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fotos3d/)
+[![arckhe-fotos3d — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fotos3d/guia/index.html)
 
 # fotos3d — fotos comuns de um cômodo → sala em 360°
 
