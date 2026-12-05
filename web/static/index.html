@@ -1,91 +1,35 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>fotos3d — fotos → 360°</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
-<style>
-  :root{--bg:#0b0b0d;--panel:#141418;--line:#26262c;--amb:#f2b63d;--amb2:#c98d1a;--fg:#ececec;--mut:#9a9aa3;--ok:#4cc38a;--warn:#e5a53a;--bad:#e5484d}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-  header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
-  header h1{font-size:18px;margin:0;letter-spacing:.3px}
-  header h1 b{color:var(--amb)}
-  header small{color:var(--mut)}
-  main{display:grid;grid-template-columns:380px 1fr;gap:18px;padding:18px 22px;max-width:1500px;margin:0 auto}
-  @media(max-width:900px){main{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-  .tabs{display:flex;gap:6px;margin-bottom:12px}
-  .tabs button{flex:1;background:#1c1c22;border:1px solid var(--line);color:var(--mut);padding:8px;border-radius:8px;cursor:pointer}
-  .tabs button.on{background:var(--amb);color:#111;border-color:var(--amb);font-weight:600}
-  label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.5px}
-  input[type=text],select,textarea{width:100%;background:#0f0f12;border:1px solid var(--line);color:var(--fg);padding:9px 10px;border-radius:8px;font:inherit}
-  textarea{min-height:90px;resize:vertical}
-  .drop{border:1px dashed #3a3a44;border-radius:10px;padding:16px;text-align:center;color:var(--mut);cursor:pointer}
-  .drop.over{border-color:var(--amb);color:var(--amb)}
-  .thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .thumbs img{width:64px;height:48px;object-fit:cover;border-radius:5px;border:1px solid var(--line)}
-  .btn{display:inline-block;background:var(--amb);color:#111;border:0;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer;width:100%;margin-top:14px;font-size:15px}
-  .btn:disabled{opacity:.45;cursor:default}
-  .btn.sec{background:#1c1c22;color:var(--fg);border:1px solid var(--line);width:auto;padding:8px 12px;font-weight:500;margin:0}
-  .log{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--mut);background:#0f0f12;border-radius:8px;padding:10px;max-height:180px;overflow:auto;margin-top:12px;white-space:pre-wrap}
-  .log .now{color:var(--amb)}
-  #pano{width:100%;aspect-ratio:2/1;max-height:70vh;background:#000;border-radius:10px;overflow:hidden}
-  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-  .pill{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
-  .pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--bad);border-color:var(--bad)}
-  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
-  .gal .it{background:#0f0f12;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer}
-  .gal .it img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
-  .gal .it div{padding:8px 10px;font-size:13px}
-  .gal .it small{color:var(--mut)}
-  h2{font-size:14px;margin:0 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
-  .empty{color:var(--mut);text-align:center;padding:40px 10px}
-  .custo{font-size:12px;color:var(--mut);margin-top:4px}
-</style>
-</head>
-<body>
-<header><h1><b>fotos3d</b> · fotos comuns → sala em 360°</h1><small>ARCKHÉ · reconstruçêo por IA (nêo é scan)</small></header>
-<main>
-  <section class="card">
-    <div class="tabs"><button class="on" data-m="fotos">Por fotos</button><button data-m="assunto">Por assunto</button></div>
-    <label>Nome da sala</label><input type="text" id="nome" placeholder="ex.: sala-apto-302">
-    <div id="mFotos">
-      <label>Fotos do mesmo cômodo (4 a 6)</label>
-      <div class="drop" id="drop">Arraste as fotos aqui ou clique para escolher<input type="file" id="files" multiple accept="image/*" hidden></div>
-      <div class="thumbs" id="thumbs"></div>
-      <label>…ou caminho de uma pasta no computador</label><input type="text" id="pasta" placeholder="/home/você/fotos/sala">
-    </div>
-    <div id="mAssunto" hidden>
-      <label>Descreva o cômodo</label>
-      <textarea id="assunto" placeholder="ex.: sala moderna, sofá cinza em L, janela grande com vista pro jardim, piso de madeira clara, paredes brancas, um quadro abstrato, mesa redonda perto da cozinha"></textarea>
-      <div class="custo">A IA cria 5 fotos coerentes do cômodo e depois monta a 360°.</div>
-    </div>
-    <label>Modelo</label><select id="modelo"></select><div class="custo" id="custo"></div>
-    <label>Resoluçêo</label><select id="size"><option>1K</option><option selected>2K</option><option>4K</option></select>
-    <button class="btn" id="go">Gerar 360°</button>
-    <div class="log" id="log" hidden></div>
-  </section>
-  <section>
-    <div class="card">
-      <h2>Resultado</h2>
-      <div id="pano"><div class="empty" id="empty">A panorâmica aparece aqui. Arraste para girar a sala.</div></div>
-      <div class="row" id="res" hidden>
-        <span class="pill" id="pRes"></span><span class="pill" id="pSeam"></span><span class="pill" id="pModelo"></span>
-        <a class="btn sec" id="dl" download>Baixar PNG</a>
-        <button class="btn sec" id="regen">Regenerar</button>
-        <button class="btn sec" id="apagar">Apagar</button>
-      </div>
-      <div class="thumbs" id="resFotos"></div>
-    </div>
-    <div class="card" style="margin-top:18px"><h2>Galeria</h2><div class="gal" id="gal"></div></div>
-  </section>
-</main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
-<script>
-const $=s=>document.querySelector(s);
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>fotos3d — fotos → 360°</title> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css"> <style>:root{--bg:#0b0b0d;--panel:#141418;--line:#26262c;--amb:#f2b63d;--amb2:#c98d1a;--fg:#ececec;--mut:#9a9aa3;--ok:#4cc38a;--warn:#e5a53a;--bad:#e5484d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}header h1{font-size:18px;margin:0;letter-spacing:.3px}header h1 b{color:var(--amb)}header small{color:var(--mut)}main{display:grid;grid-template-columns:380px 1fr;gap:18px;padding:18px 22px;max-width:1500px;margin:0 auto}@media(max-width:900px){main{grid-template-columns:1fr}}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;background:#1c1c22;border:1px solid var(--line);color:var(--mut);padding:8px;border-radius:8px;cursor:pointer}.tabs button.on{background:var(--amb);color:#111;border-color:var(--amb);font-weight:600}label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.5px}input[type=text],select,textarea{width:100%;background:#0f0f12;border:1px solid var(--line);color:var(--fg);padding:9px 10px;border-radius:8px;font:inherit}textarea{min-height:90px;resize:vertical}.drop{border:1px dashed #3a3a44;border-radius:10px;padding:16px;text-align:center;color:var(--mut);cursor:pointer}.drop.over{border-color:var(--amb);color:var(--amb)}.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.thumbs img{width:64px;height:48px;object-fit:cover;border-radius:5px;border:1px solid var(--line)}.btn{display:inline-block;background:var(--amb);color:#111;border:0;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer;width:100%;margin-top:14px;font-size:15px}.btn:disabled{opacity:.45;cursor:default}.btn.sec{background:#1c1c22;color:var(--fg);border:1px solid var(--line);width:auto;padding:8px 12px;font-weight:500;margin:0}.log{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--mut);background:#0f0f12;border-radius:8px;padding:10px;max-height:180px;overflow:auto;margin-top:12px;white-space:pre-wrap}.log .now{color:var(--amb)}#pano{width:100%;aspect-ratio:2/1;max-height:70vh;background:#000;border-radius:10px;overflow:hidden}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.pill{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.bad{color:var(--bad);border-color:var(--bad)}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}.gal .it{background:#0f0f12;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer}.gal .it img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}.gal .it div{padding:8px 10px;font-size:13px}.gal .it small{color:var(--mut)}h2{font-size:14px;margin:0 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}.empty{color:var(--mut);text-align:center;padding:40px 10px}.custo{font-size:12px;color:var(--mut);margin-top:4px}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <header><h1><b>fotos3d</b> · fotos comuns → sala em 360°</h1><small>ARCKHÉ · reconstrução por IA (não é scan)</small></header> <main> <section class="card"> <div class="tabs"><button class="on" data-m="fotos">Por fotos</button><button data-m="assunto">Por assunto</button></div> <label>Nome da sala</label><input id="nome" placeholder="ex.: sala-apto-302"> <div id="mFotos"> <label>Fotos do mesmo cômodo (4 a 6)</label> <div class="drop" id="drop">Arraste as fotos aqui ou clique para escolher<input type="file" id="files" multiple="multiple" accept="image/*" hidden></div> <div class="thumbs" id="thumbs"></div> <label>…ou caminho de uma pasta no computador</label><input id="pasta" placeholder="/home/você/fotos/sala"> </div> <div id="mAssunto" hidden> <label>Descreva o cômodo</label> <textarea id="assunto" placeholder="ex.: sala moderna, sofá cinza em L, janela grande com vista pro jardim, piso de madeira clara, paredes brancas, um quadro abstrato, mesa redonda perto da cozinha"></textarea> <div class="custo">A IA cria 5 fotos coerentes do cômodo e depois monta a 360°.</div> </div> <label>Modelo</label><select id="modelo"></select><div class="custo" id="custo"></div> <label>Resolução</label><select id="size"><option>1K</option><option selected="selected">2K</option><option>4K</option></select> <button class="btn" id="go">Gerar 360°</button> <div class="log" id="log" hidden></div> </section> <section> <div class="card"> <h2>Resultado</h2> <div id="pano"><div class="empty" id="empty">A panorâmica aparece aqui. Arraste para girar a sala.</div></div> <div class="row" id="res" hidden> <span class="pill" id="pRes"></span><span class="pill" id="pSeam"></span><span class="pill" id="pModelo"></span> <a class="btn sec" id="dl" download>Baixar PNG</a> <button class="btn sec" id="regen">Regenerar</button> <button class="btn sec" id="apagar">Apagar</button> </div> <div class="thumbs" id="resFotos"></div> </div> <div class="card" style="margin-top:18px"><h2>Galeria</h2><div class="gal" id="gal"></div></div> </section> </main> <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script> <script> const $=s=>document.querySelector(s);
 let modo='fotos', arquivos=[], viewer=null, atual=null, ultimoForm=null;
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');modo=b.dataset.m;$('#mFotos').hidden=modo!=='fotos';$('#mAssunto').hidden=modo!=='assunto'});
 const drop=$('#drop'),files=$('#files');
@@ -116,7 +60,45 @@ function mostrar(it){atual=it;$('#empty').hidden=true;if(viewer)viewer.destroy()
 $('#apagar').onclick=async()=>{if(!atual||!confirm('Apagar "'+atual.nome+'"?'))return;await fetch('/api/galeria/'+atual.nome,{method:'DELETE'});galeria();$('#res').hidden=true;if(viewer){viewer.destroy();viewer=null}$('#empty').hidden=false};
 async function galeria(){const g=await (await fetch('/api/galeria')).json();$('#gal').innerHTML=g.length?'':'<div class="empty">Nenhuma sala ainda.</div>';
   g.forEach(it=>{const d=document.createElement('div');d.className='it';d.innerHTML='<img src="'+it.url+'"><div>'+it.nome+'<br><small>'+it.modelo+' · costura '+it.costura+'</small></div>';d.onclick=()=>mostrar(it);$('#gal').appendChild(d)})}
-galeria();
-</script>
-</body>
-</html>
+galeria(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
